@@ -1,54 +1,87 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Dec-26 Campaign Quiz</title><style>
-:root{--bg:#ffd43b;--ink:#17150f;--card:#fffdf5;--hot:#d6281b}
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffd43b">
+<title>Dec-26 Campaign Quiz</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#ffd43b;--ink:#17150f;--card:#fffdf5;--hot:#d6281b;--sh:4px 4px 0 var(--ink);color-scheme:light}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.45 "Noto Sans Bengali","Trebuchet MS",system-ui,sans-serif}
-main{max-width:720px;margin:auto;padding:28px 16px 48px}
-h1{font-size:clamp(34px,8vw,52px);line-height:1.1;margin:4vh 0 14px}
-h2{font-size:clamp(22px,5vw,30px);line-height:1.3;margin:22px 0;overflow-wrap:anywhere}
-label{display:block;font-weight:700;margin:26px 0 8px}
-input{width:100%;font:inherit;font-size:22px;padding:14px;border:3px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink)}
-button{font:inherit;font-weight:700;min-height:52px;padding:12px 26px;border:3px solid var(--ink);border-radius:10px;cursor:pointer;background:var(--ink);color:#fff}
-button:disabled{opacity:.45;cursor:default}:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
-.go{margin-top:16px;width:100%}.err{color:#a3150a;font-weight:700}
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-#clock{font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
-.track{height:14px;border:3px solid var(--ink);border-radius:9px;background:var(--card);overflow:hidden;margin-top:10px}
-#bar{height:100%;background:var(--ink)}.low #clock{color:#a3150a}.low #bar{background:var(--hot)}
-#opts{display:grid;gap:12px}
-#opts button{background:var(--card);color:var(--ink);text-align:left;font-weight:400;overflow-wrap:anywhere}
-#opts button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
-#score{font-size:72px;font-weight:700;line-height:1;margin:10px 0}
-#stats{display:flex;flex-wrap:wrap;gap:10px 30px}#stats b{display:block;font-size:44px;line-height:1.1}
-ol{list-style:none;margin:14px 0;padding:0;background:var(--card);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
-ol li{display:grid;grid-template-columns:36px 1fr auto 66px;gap:8px;padding:11px 12px;align-items:baseline}
-ol li+li{border-top:1px solid #cfc9b4}ol b{overflow-wrap:anywhere}ol span:last-child{text-align:right;font-size:15px}
-ol .me{background:var(--ink);color:#fff}ol:empty{display:none}
-ol small{display:block;font-weight:400;font-size:14px}ol i{font-style:normal;font-size:13px;font-weight:700;background:var(--hot);color:#fff;border-radius:5px;padding:1px 7px;display:inline-block}
-h3{font-size:21px;margin:26px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}h3 span{font-size:16px;white-space:nowrap}
-#missing li{grid-template-columns:36px 1fr auto}
-#tabs{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}#tabs button[aria-pressed=false]{background:var(--card);color:var(--ink)}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 100% 0,#ffe78a 0 170px,transparent 171px),radial-gradient(circle at 0 100%,#ffc515 0 200px,transparent 201px),var(--bg);background-attachment:fixed;color:var(--ink);font:500 18px/1.45 "Baloo Da 2","Noto Sans Bengali",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:22px 16px 56px}
+h1{font-weight:800;font-size:clamp(34px,9vw,50px);line-height:1.08;margin:6px 0 10px}
+h2{font-weight:700;font-size:clamp(22px,5.4vw,29px);line-height:1.32;margin:20px 0;overflow-wrap:anywhere}
+h3{font-size:21px;margin:28px 0 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}h3 span{font-size:16px;white-space:nowrap}
+p{margin:10px 0}label{display:block;font-weight:700;margin:18px 0 6px}
+input{width:100%;font:inherit;font-size:22px;padding:12px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+button,.btn{font:inherit;font-weight:700;font-size:19px;min-height:54px;padding:11px 24px;border:3px solid var(--ink);border-radius:14px;cursor:pointer;background:var(--ink);color:#fff;text-align:center;display:inline-block;transition:transform .1s}
+button:active{transform:translate(2px,2px)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+.go{margin-top:14px;width:100%}.alt{background:var(--card);color:var(--ink)}.quiet{background:none;border-color:transparent;color:var(--ink);text-decoration:underline;font-weight:500;font-size:17px}
+.err{color:#a3150a;font-weight:700}.err:empty{display:none}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.bud{display:block;width:150px;margin:0 auto}#home .bud{width:clamp(130px,38vw,180px)}
+#home,#selfie,#saving{text-align:center}#home .card{text-align:left;margin-top:16px}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;font-weight:700}
+#frame{width:min(290px,76vw);aspect-ratio:1;margin:16px auto;border-radius:50%;border:6px solid var(--ink);background:var(--card);overflow:hidden;display:grid;place-items:center;box-shadow:0 0 0 7px var(--card),0 0 0 12px var(--ink)}
+#cam,#shot{width:100%;height:100%;object-fit:cover;display:block}#cam{transform:scaleX(-1)}
+#nocam{padding:12px 26px;font-size:16px;line-height:1.35}#nocam .bud{width:84px}
+#pick{position:absolute;width:1px;height:1px;opacity:0;padding:0}#pick:focus-visible+.btn{outline:4px solid var(--hot)}#pickl{margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px;gap:16px}.top>div:first-child{flex:1}
+.track{height:12px;border:3px solid var(--ink);border-radius:9px;background:var(--card);overflow:hidden;margin-top:6px}#prog{height:100%;background:var(--ink)}
+.clock{position:relative;width:92px;height:92px;flex:none}.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+#clock{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#ring{stroke:var(--ink);stroke-dasharray:283}.low #ring{stroke:var(--hot)}.low #clock{color:var(--hot)}
+#quiz h2{margin:0 0 16px}#quiz .card{margin-top:16px}
+#opts{display:grid;gap:11px}#opts button{background:#fff;color:var(--ink);text-align:left;font-weight:500;overflow-wrap:anywhere;padding:10px 16px}
+#opts button[aria-pressed=true]{background:var(--hot);color:#fff;font-weight:700}
+#lang{display:flex;justify-content:center;width:max-content;margin:0 auto 14px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}#lang button{border:0;border-radius:0;min-height:44px;padding:6px 22px;background:none;color:var(--ink);font-size:17px}#lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+#cheer{position:fixed;inset:0;z-index:5;background:var(--hot);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;animation:in .22s ease-out}
+#cheer b{font-size:clamp(36px,10vw,60px);font-weight:800;line-height:1.12}#cheer span{font-size:22px}#cheer .bud{width:170px;margin-bottom:14px;animation:hop .5s ease-in-out infinite alternate}#cheer .bud circle[r="76"]{fill:var(--bg)}
+@keyframes in{from{transform:translateY(100%)}}@keyframes hop{to{transform:translateY(-14px) rotate(3deg)}}
+#mine{text-align:center}#mine .bud{width:110px}#score{font-size:76px;font-weight:800;line-height:1;margin:6px 0}
+#stats{display:flex;flex-wrap:wrap;gap:8px 30px}#stats b{display:block;font-size:42px;font-weight:800;line-height:1.1}
+ol{list-style:none;margin:10px 0;padding:0;background:var(--card);border:3px solid var(--ink);border-radius:16px;box-shadow:var(--sh);overflow:hidden}ol:empty{display:none}
+ol li{display:grid;grid-template-columns:34px 1fr auto 62px;gap:8px;padding:10px 12px;align-items:center}ol li+li{border-top:1px solid #d9d3bd}
+#missing li{grid-template-columns:34px 1fr auto}
+ol b{overflow-wrap:anywhere;line-height:1.25}ol span:last-child{text-align:right;font-size:15px}ol small{display:block;font-weight:500;font-size:14px}
+ol i{font-style:normal;font-size:13px;font-weight:700;background:var(--hot);color:#fff;border-radius:6px;padding:1px 7px;display:inline-block}
+#list li.t1>span:first-child,#list li.t2>span:first-child,#list li.t3>span:first-child{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--ink);background:#ffc515;border:2px solid var(--ink)}#list li.t2>span:first-child{background:#d9d9d9}#list li.t3>span:first-child{background:#e8a56b}
+ol .me{background:var(--ink);color:#fff}
+.who{display:flex;gap:10px;align-items:center}.pic{flex:none;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ink);background:#e9e2c8 center/cover}
+#tabs{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}#tabs button[aria-pressed=false]{background:var(--card);color:var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:20px;background:var(--card);color:var(--ink);padding:16px;text-align:center;max-width:92vw}dialog::backdrop{background:#17150fcc}#big{width:min(360px,80vw);border-radius:12px;display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<section id="home"><h1>Dec-26 Campaign Quiz</h1><p>২০টা প্রশ্ন, প্রতিটার জন্য ২০ সেকেন্ড। একেকজনের প্রশ্নের ক্রম একেক রকম। সময় শেষ হলে পরের প্রশ্ন নিজে থেকেই আসবে। একবারই অংশ নেওয়া যাবে, তাই নেট ঠিক আছে কি না দেখে শুরু করুন।</p>
-<form id="form"><label for="mobile">আপনার মোবাইল নম্বর</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="20" required>
-<div id="guest" hidden><p class="err">এই নম্বর লিস্টে নেই। নম্বর ভুল হলে উপরে ঠিক করুন। ঠিক থাকলে নাম লিখে ঢুকুন, আপনাকে "লিস্টের বাইরে" হিসেবে দেখানো হবে।</p><label for="gname">আপনার নাম</label><input id="gname" maxlength="60" autocomplete="name"></div>
-<button class="go" id="start">কুইজ শুরু করুন</button></form><p class="err" id="err" role="alert"></p></section>
-<section id="hostlogin" hidden><h1>Dashboard</h1><form id="hform"><label for="code">Host code</label><input id="code" autocomplete="off" required><button class="go">Dashboard খুলুন</button></form><p class="err" id="herr" role="alert"></p></section>
-<section id="quiz" hidden><div class="top"><span id="num"></span><span id="clock"></span></div><div class="track"><div id="bar"></div></div>
-<h2 id="q"></h2><div id="opts"></div><button class="go" id="next"></button></section>
-<section id="saving" hidden><h1>উত্তর জমা হচ্ছে…</h1><p class="err" id="serr" role="alert"></p></section>
-<section id="board" hidden><div id="mine"><p id="hello"></p><div id="score"></div><p id="place"></p></div>
+<div id="lang" role="group" aria-label="Language / ভাষা"><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="en" lang="en">English</button></div>
+<section id="home" hidden><svg class="bud" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="201" rx="58" ry="7" fill="#17150f" opacity=".16"/><path d="M62 180l-10 18M138 180l10 18" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><path d="M26 118Q6 104 12 82M174 118q20-14 14-36" fill="none" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><rect x="86" y="8" width="28" height="24" rx="6" fill="#d6281b" stroke="#17150f" stroke-width="6"/><path d="M151 45l13-13" stroke="#17150f" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="110" r="76" fill="#d6281b" stroke="#17150f" stroke-width="7"/><circle cx="100" cy="110" r="58" fill="#fffdf5" stroke="#17150f" stroke-width="5"/><path d="M100 60v9M100 151v9M50 110h9M141 110h9" stroke="#17150f" stroke-width="5" stroke-linecap="round"/><ellipse cx="81" cy="101" rx="7" ry="10" fill="#17150f"/><ellipse cx="119" cy="101" rx="7" ry="10" fill="#17150f"/><circle cx="83" cy="97" r="2.6" fill="#fff"/><circle cx="121" cy="97" r="2.6" fill="#fff"/><path d="M77 121q23 27 46 0z" fill="#17150f"/><path d="M88 131q12 8 24 0-12-7-24 0z" fill="#d6281b"/><circle cx="66" cy="119" r="6" fill="#ffb3a7"/><circle cx="134" cy="119" r="6" fill="#ffb3a7"/></svg><h1>Dec-26 Campaign Quiz</h1><div class="facts"><span data-en="20 questions">২০টা প্রশ্ন</span><span data-en="20 seconds each">প্রতিটায় ২০ সেকেন্ড</span><span data-en="One attempt only">একবারই সুযোগ</span></div>
+<form id="form" class="card"><label for="mobile" style="margin-top:0" data-en="Your mobile number">আপনার মোবাইল নম্বর</label><input id="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="20" required>
+<div id="guest" hidden><p class="err" data-en="This number is not on the list. If it is wrong, correct it above. If it is right, enter your name to continue. You will be shown as &quot;Not on list&quot;.">এই নম্বর লিস্টে নেই। নম্বর ভুল হলে উপরে ঠিক করুন। ঠিক থাকলে নাম লিখে ঢুকুন, আপনাকে "লিস্টের বাইরে" হিসেবে দেখানো হবে।</p><label for="gname" data-en="Your name">আপনার নাম</label><input id="gname" maxlength="60" autocomplete="name"></div>
+<button class="go" id="start" data-en="Continue">এগিয়ে যান</button><p class="err" id="err" role="alert"></p></form>
+<p data-en="When time runs out, the next question opens by itself. Everyone gets the questions in a different order.">সময় শেষ হলে পরের প্রশ্ন নিজে থেকেই আসবে। একেকজনের প্রশ্নের ক্রম একেক রকম।</p></section>
+<section id="selfie" hidden><h1 id="hi"></h1><p data-en="Take a selfie before the quiz starts.">কুইজ শুরুর আগে একটা সেলফি তুলুন।</p>
+<div id="frame"><video id="cam" playsinline muted hidden></video><img id="shot" alt="আপনার সেলফি" hidden><div id="nocam"><svg class="bud" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="201" rx="58" ry="7" fill="#17150f" opacity=".16"/><path d="M62 180l-10 18M138 180l10 18" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><path d="M26 118Q6 104 12 82M174 118q20-14 14-36" fill="none" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><rect x="86" y="8" width="28" height="24" rx="6" fill="#d6281b" stroke="#17150f" stroke-width="6"/><path d="M151 45l13-13" stroke="#17150f" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="110" r="76" fill="#d6281b" stroke="#17150f" stroke-width="7"/><circle cx="100" cy="110" r="58" fill="#fffdf5" stroke="#17150f" stroke-width="5"/><path d="M100 60v9M100 151v9M50 110h9M141 110h9" stroke="#17150f" stroke-width="5" stroke-linecap="round"/><ellipse cx="81" cy="101" rx="7" ry="10" fill="#17150f"/><ellipse cx="119" cy="101" rx="7" ry="10" fill="#17150f"/><circle cx="83" cy="97" r="2.6" fill="#fff"/><circle cx="121" cy="97" r="2.6" fill="#fff"/><path d="M77 121q23 27 46 0z" fill="#17150f"/><path d="M88 131q12 8 24 0-12-7-24 0z" fill="#d6281b"/><circle cx="66" cy="119" r="6" fill="#ffb3a7"/><circle cx="134" cy="119" r="6" fill="#ffb3a7"/></svg><p></p></div></div>
+<button class="go" id="snap" type="button" hidden data-en="Take photo">ছবি তুলুন</button>
+<input id="pick" type="file" accept="image/*" capture="user"><label id="pickl" class="btn go" for="pick" data-en="Open camera to take photo">ক্যামেরা খুলে ছবি তুলুন</label>
+<button class="go" id="go2" type="button" hidden data-en="Start the quiz">কুইজ শুরু করুন</button><button class="go alt" id="again2" type="button" hidden data-en="Retake">আবার তুলব</button>
+<button class="go quiet" id="skip" type="button" data-en="Continue without a selfie">সেলফি ছাড়া এগিয়ে যান</button><p class="err" id="serr2" role="alert"></p>
+<p style="font-size:16px" data-en="The photo is stored to confirm who you are, and only the organiser can see it. The clock starts when you press Start.">ছবিটা পরিচয় মেলানোর জন্য জমা থাকবে, শুধু আয়োজক দেখবেন। শুরু বাটন চাপলেই সময় গোনা শুরু হবে।</p></section>
+<section id="hostlogin" hidden><h1>Dashboard</h1><form id="hform" class="card"><label for="code" style="margin-top:0">Host code</label><input id="code" autocomplete="off" required><button class="go" data-en="Open dashboard">Dashboard খুলুন</button><p class="err" id="herr" role="alert"></p></form></section>
+<section id="quiz" hidden><div class="top"><div><span id="num"></span><div class="track"><div id="prog"></div></div></div>
+<div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fffdf5" stroke="#e5b91f" stroke-width="9"/><circle id="ring" cx="50" cy="50" r="45" fill="none" stroke-width="9"/></svg><span id="clock"></span></div></div>
+<div class="card"><h2 id="q"></h2><div id="opts"></div></div><button class="go" id="next"></button></section>
+<div id="cheer" role="status" hidden><svg class="bud" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="201" rx="58" ry="7" fill="#17150f" opacity=".16"/><path d="M62 180l-10 18M138 180l10 18" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><path d="M26 118Q6 104 12 82M174 118q20-14 14-36" fill="none" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><rect x="86" y="8" width="28" height="24" rx="6" fill="#d6281b" stroke="#17150f" stroke-width="6"/><path d="M151 45l13-13" stroke="#17150f" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="110" r="76" fill="#d6281b" stroke="#17150f" stroke-width="7"/><circle cx="100" cy="110" r="58" fill="#fffdf5" stroke="#17150f" stroke-width="5"/><path d="M100 60v9M100 151v9M50 110h9M141 110h9" stroke="#17150f" stroke-width="5" stroke-linecap="round"/><ellipse cx="81" cy="101" rx="7" ry="10" fill="#17150f"/><ellipse cx="119" cy="101" rx="7" ry="10" fill="#17150f"/><circle cx="83" cy="97" r="2.6" fill="#fff"/><circle cx="121" cy="97" r="2.6" fill="#fff"/><path d="M77 121q23 27 46 0z" fill="#17150f"/><path d="M88 131q12 8 24 0-12-7-24 0z" fill="#d6281b"/><circle cx="66" cy="119" r="6" fill="#ffb3a7"/><circle cx="134" cy="119" r="6" fill="#ffb3a7"/></svg><b id="c1"></b><span id="c2"></span></div>
+<section id="saving" hidden><svg class="bud" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="201" rx="58" ry="7" fill="#17150f" opacity=".16"/><path d="M62 180l-10 18M138 180l10 18" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><path d="M26 118Q6 104 12 82M174 118q20-14 14-36" fill="none" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><rect x="86" y="8" width="28" height="24" rx="6" fill="#d6281b" stroke="#17150f" stroke-width="6"/><path d="M151 45l13-13" stroke="#17150f" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="110" r="76" fill="#d6281b" stroke="#17150f" stroke-width="7"/><circle cx="100" cy="110" r="58" fill="#fffdf5" stroke="#17150f" stroke-width="5"/><path d="M100 60v9M100 151v9M50 110h9M141 110h9" stroke="#17150f" stroke-width="5" stroke-linecap="round"/><ellipse cx="81" cy="101" rx="7" ry="10" fill="#17150f"/><ellipse cx="119" cy="101" rx="7" ry="10" fill="#17150f"/><circle cx="83" cy="97" r="2.6" fill="#fff"/><circle cx="121" cy="97" r="2.6" fill="#fff"/><path d="M77 121q23 27 46 0z" fill="#17150f"/><path d="M88 131q12 8 24 0-12-7-24 0z" fill="#d6281b"/><circle cx="66" cy="119" r="6" fill="#ffb3a7"/><circle cx="134" cy="119" r="6" fill="#ffb3a7"/></svg><h1 data-en="Submitting your answers…">উত্তর জমা হচ্ছে…</h1><p class="err" id="serr" role="alert"></p></section>
+<section id="board" hidden><div id="mine" class="card"><svg class="bud" viewBox="0 0 200 210" aria-hidden="true"><ellipse cx="100" cy="201" rx="58" ry="7" fill="#17150f" opacity=".16"/><path d="M62 180l-10 18M138 180l10 18" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><path d="M26 118Q6 104 12 82M174 118q20-14 14-36" fill="none" stroke="#17150f" stroke-width="9" stroke-linecap="round"/><rect x="86" y="8" width="28" height="24" rx="6" fill="#d6281b" stroke="#17150f" stroke-width="6"/><path d="M151 45l13-13" stroke="#17150f" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="110" r="76" fill="#d6281b" stroke="#17150f" stroke-width="7"/><circle cx="100" cy="110" r="58" fill="#fffdf5" stroke="#17150f" stroke-width="5"/><path d="M100 60v9M100 151v9M50 110h9M141 110h9" stroke="#17150f" stroke-width="5" stroke-linecap="round"/><ellipse cx="81" cy="101" rx="7" ry="10" fill="#17150f"/><ellipse cx="119" cy="101" rx="7" ry="10" fill="#17150f"/><circle cx="83" cy="97" r="2.6" fill="#fff"/><circle cx="121" cy="97" r="2.6" fill="#fff"/><path d="M77 121q23 27 46 0z" fill="#17150f"/><path d="M88 131q12 8 24 0-12-7-24 0z" fill="#d6281b"/><circle cx="66" cy="119" r="6" fill="#ffb3a7"/><circle cx="134" cy="119" r="6" fill="#ffb3a7"/></svg><p id="hello"></p><div id="score"></div><p id="place"></p></div>
 <div id="host" hidden><h1>Dashboard</h1><div id="stats"></div></div>
-<div id="tabs" hidden><button id="tab1" type="button" aria-pressed="true">Leaderboard</button><button id="tab2" type="button" aria-pressed="false">অংশ নেয়নি</button></div>
-<div id="p1"><h2>Leaderboard</h2><p id="live"></p><button id="back" type="button" hidden>লগইন পেজে যান</button><div id="list"></div></div><div id="p2" hidden><h2 id="mtitle"></h2><div id="missing"></div></div></section>
+<div id="tabs" hidden><button id="tab1" type="button" aria-pressed="true">Leaderboard</button><button id="tab2" type="button" aria-pressed="false" data-en="Not attended">অংশ নেয়নি</button></div>
+<div id="p1"><h2>Leaderboard</h2><p id="live"></p><button id="back" type="button" hidden data-en="Go to login page">লগইন পেজে যান</button><div id="list"></div></div><div id="p2" hidden><h2 id="mtitle"></h2><div id="missing"></div></div></section>
+<dialog id="dlg"><img id="big" alt=""><p id="bigname"></p><form method="dialog"><button data-en="Close">বন্ধ করুন</button></form></dialog>
 </main>
 <script>
 // ডেটাবেসের ঠিকানা (publishable key প্রকাশ্যে থাকলে সমস্যা নেই)
 var DB_URL = 'https://owonwagemfpvhaiqwcny.supabase.co';
 var DB_KEY = 'sb_publishable_D2b_SWghR_9p9xz8PTB9IQ_tlgkvWz2';
 async function rpc(fn, args){
-  var r = await fetch(DB_URL + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'Content-Type':'application/json', apikey:DB_KEY}, body:JSON.stringify(args), signal:AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined});
+  var r = await fetch(DB_URL + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'Content-Type':'application/json', apikey:DB_KEY}, body:JSON.stringify(args), signal:AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined});
   if(!r.ok){var e = new Error('HTTP ' + r.status); e.status = r.status; throw e;}
   return r.json();
 }
@@ -56,48 +89,97 @@ async function rpc(fn, args){
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},KEY='quiz-dec26-live',S=null,timer=0,pick=0,poll=0,code='';
+var lang='bn';try{if(localStorage.getItem('quiz-lang')==='en')lang='en'}catch(e){}
+function L(bn,en){return lang==='en'?en:bn}
+function setLang(l){lang=l;try{localStorage.setItem('quiz-lang',l)}catch(e){}document.documentElement.lang=l;$('err').textContent=$('herr').textContent='';
+ document.querySelectorAll('[data-en]').forEach(function(e){if(!e.dataset.bn)e.dataset.bn=e.textContent;e.textContent=e.dataset[l]});
+ document.querySelectorAll('#lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)})}
+document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
 var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function kept(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function show(id){['home','hostlogin','quiz','saving','board'].forEach(function(x){$(x).hidden=x!==id});scrollTo(0,0)}
-$('form').onsubmit=async function(e){e.preventDefault();var b=$('start');if(b.disabled)return;b.disabled=true;b.textContent='একটু অপেক্ষা করুন…';$('err').textContent='';
- try{var d=await rpc('quiz_start',{p_mobile:$('mobile').value,p_name:$('guest').hidden?null:$('gname').value});
-  if(d.error==='need_name'){if(!$('guest').hidden)$('err').textContent='নাম লিখুন।';$('guest').hidden=false;$('gname').focus()}
-  else if(d.error)$('err').textContent=d.error==='full'?'আর কাউকে নেওয়া যাচ্ছে না। আয়োজককে জানান।':'মোবাইল নম্বর ঠিক নেই। ১১ সংখ্যার নম্বর দিন, যেমন 01XXXXXXXXX।';
-  else if(d.done){S={token:d.token,name:d.name,end:true,sent:true};keep();showBoard()}
-  else{var old=kept();if(old&&old.token===d.token&&!old.sent)S=old;
-   else{var i=0;while(i<d.questions.length&&d.answers[i+1]!=null)i++;S={token:d.token,name:d.name,sec:d.seconds,qs:d.questions,ans:d.answers,i:i,at:Date.now(),pick:0,end:i>=d.questions.length}}
-   keep();run()}
- }catch(x){$('err').textContent='সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন। চ্যাটের প্রিভিউতে এটা চলে না, ফাইলটা ডাউনলোড করে Chrome-এ খুলুন।'}
- b.disabled=false;b.textContent='কুইজ শুরু করুন'};
+function show(id){['home','selfie','hostlogin','quiz','saving','board'].forEach(function(x){$(x).hidden=x!==id});$('lang').hidden=id!=='home'&&id!=='hostlogin';if(id!=='selfie')camOff();scrollTo(0,0)}
+var who=null,photo=null,stream=null;
+var NET=()=>L('সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।','Could not connect. Check your internet and try again.');
+function problem(d){if(d.error==='need_name'){if(!$('guest').hidden)$('err').textContent=L('নাম লিখুন।','Enter your name.');$('guest').hidden=false;$('gname').focus()}
+ else $('err').textContent=d.error==='full'?L('আর কাউকে নেওয়া যাচ্ছে না। আয়োজককে জানান।','No more people can join. Please tell the organiser.'):L('মোবাইল নম্বর ঠিক নেই। ১১ সংখ্যার নম্বর দিন, যেমন 01XXXXXXXXX।','That mobile number is not valid. Enter 11 digits, like 01XXXXXXXXX.')}
+$('form').onsubmit=async function(e){e.preventDefault();var b=$('start');if(b.disabled)return;b.disabled=true;b.textContent=L('একটু অপেক্ষা করুন…','Please wait…');$('err').textContent='';
+ try{who={p_mobile:$('mobile').value,p_name:$('guest').hidden?null:$('gname').value};
+  var d=await rpc('quiz_login',who);
+  if(d.error)problem(d);else if(d.state!=='none')await begin(null);
+  else{$('hi').textContent=L('স্বাগতম, ','Welcome, ')+d.name+'!';photo=null;$('serr2').textContent='';show('selfie');camOn()}
+ }catch(x){$('err').textContent=NET()}
+ b.disabled=false;b.textContent=L('এগিয়ে যান','Continue')};
+async function begin(img){var d=await rpc('quiz_start',{p_mobile:who.p_mobile,p_name:who.p_name,p_selfie:img});
+ if(d.error){show('home');problem(d);return}
+ if(d.done){S={token:d.token,name:d.name,end:true,sent:true};keep();showBoard();return}
+ var old=kept();if(old&&old.token===d.token&&!old.sent)S=old;
+ else{var i=0;while(i<d.questions.length&&d.answers[i+1]!=null)i++;S={token:d.token,name:d.name,sec:d.seconds,qs:d.questions,ans:d.answers,i:i,at:Date.now(),pick:0,end:i>=d.questions.length}}
+ keep();run()}
+// ---- selfie ----
+function camOff(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$('cam').srcObject=null}
+function face(mode){$('cam').hidden=mode!=='live';$('shot').hidden=mode!=='shot';$('nocam').hidden=mode!=='none';
+ $('snap').hidden=mode!=='live';$('pickl').hidden=mode!=='none';$('go2').hidden=$('again2').hidden=mode!=='shot';$('skip').hidden=mode==='shot'}
+async function camOn(){photo=null;face('none');$('nocam').querySelector('p').textContent=L('ক্যামেরা চালু হচ্ছে… অনুমতি চাইলে Allow চাপুন।','Starting the camera… press Allow if asked.');
+ try{if(!navigator.mediaDevices)throw 0;var s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:false});
+  if($('selfie').hidden){s.getTracks().forEach(function(t){t.stop()});return}
+  camOff();stream=s;$('cam').srcObject=s;await $('cam').play();face('live')}
+ catch(e){$('nocam').querySelector('p').textContent=L('ক্যামেরা খোলা যায়নি। নিচের বাটন চেপে ছবি তুলুন, অথবা লিংকটা Chrome-এ খুলুন।','The camera did not open. Use the button below, or open this link in Chrome.')}}
+function crop(src,w,h,flip){var c=document.createElement('canvas'),x=c.getContext('2d'),m=Math.min(w,h);c.width=c.height=360;
+ if(flip){x.translate(360,0);x.scale(-1,1)}x.drawImage(src,(w-m)/2,(h-m)/2,m,m,0,0,360,360);photo=c.toDataURL('image/jpeg',.75);$('shot').src=photo;camOff();face('shot')}
+$('snap').onclick=function(){var v=$('cam');if(v.videoWidth)crop(v,v.videoWidth,v.videoHeight,true)};
+$('pick').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var u=URL.createObjectURL(f),i=new Image();
+ i.onload=function(){crop(i,i.naturalWidth,i.naturalHeight,false);URL.revokeObjectURL(u)};i.onerror=function(){$('serr2').textContent=L('ছবিটা খোলা যায়নি। আবার তুলুন।','That photo could not be opened. Take it again.')};i.src=u};
+$('again2').onclick=camOn;
+async function launch(img){var bs=[$('go2'),$('skip'),$('again2')];if(bs[0].disabled)return;bs.forEach(function(b){b.disabled=true});$('serr2').textContent='';
+ try{await begin(img)}catch(e){$('serr2').textContent=NET()}bs.forEach(function(b){b.disabled=false})}
+$('go2').onclick=function(){launch(photo)};$('skip').onclick=function(){launch(null)};
 $('mobile').oninput=function(){$('guest').hidden=true;$('gname').value='';$('err').textContent=''};
 function run(){if(S.end)return finish();show('quiz');draw();clearInterval(timer);timer=setInterval(tick,100);tick()}
-function draw(){var x=S.qs[S.i];$('num').textContent='প্রশ্ন '+(S.i+1)+' / '+S.qs.length;$('q').textContent=x.q;$('opts').textContent='';
- x.o.forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',S.pick===k+1);
+function draw(){var x=S.qs[S.i];$('num').textContent=L('প্রশ্ন ','Question ')+(S.i+1)+' / '+S.qs.length;$('prog').style.width=(S.i+1)/S.qs.length*100+'%';$('q').textContent=lang==='en'&&x.qe||x.q;$('opts').textContent='';
+ (lang==='en'&&x.oe||x.o).forEach(function(t,k){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',S.pick===k+1);
   b.onclick=function(){S.pick=k+1;keep();[].forEach.call($('opts').children,function(c){c.setAttribute('aria-pressed',c===b)});$('next').disabled=false};$('opts').appendChild(b)});
- $('next').textContent=S.i===S.qs.length-1?'জমা দিন':'পরের প্রশ্ন';$('next').disabled=!S.pick}
+ $('next').textContent=S.i===S.qs.length-1?L('জমা দিন','Submit'):L('পরের প্রশ্ন','Next question');$('next').disabled=!S.pick}
 function leave(at){S.ans[S.i+1]=S.pick||0;S.pick=0;S.i++;S.at=at;if(S.i>=S.qs.length)S.end=true;keep()}
 function save(done){return rpc('quiz_save',{p_token:S.token,p_answers:S.ans,p_done:done})}
-function step(){if(S.end)finish();else{save(false).catch(function(){});draw()}}
+var CH={bn:{5:[['তুমি পারছো!','চালিয়ে যাও, থামবে না'],['খুব ভালো করতেছো!','এভাবেই চলতে থাকো'],['মাথা তো রকেট!','জ্বালানি ফুরাতে দিও না']],
+ 10:[['খুব ভালো এক্সাম দিচ্ছ!','অর্ধেক শেষ, চা পরে খেয়ো'],['হাফ সেঞ্চুরি!','ব্যাট নামিও না'],['তুমি তো ফর্মে আছো!','আর মাত্র ১০টা']],
+ 15:[['দেখে মনে হচ্ছে তুমিই টপ স্কোরার!','আর মাত্র ৫টা প্রশ্ন'],['লিডারবোর্ড তোমাকে ডাকছে!','শেষ ৫টা, জোরে দৌড় দাও'],['প্রশ্নগুলোই এখন ঘামছে!','তুমি ঠান্ডা থাকো, আর ৫টা']]},
+ en:{5:[['You can do this!','Keep going, no stopping now'],['You are doing great!','Just keep that rhythm'],['That brain is a rocket!','Do not run out of fuel']],
+ 10:[['What an exam you are giving!','Halfway done, tea comes later'],['Half century!','Keep that bat up'],['You are in top form!','Only 10 to go']],
+ 15:[['You look like the top scorer!','Only 5 questions left'],['The leaderboard is calling you!','Last 5, run for it'],['Even the questions are sweating!','Stay cool, just 5 more']]}};
+var hush=0;
+function cheer(){var a=CH[lang][S.i];if(!a)return;var c=a[Math.floor(Math.random()*a.length)];
+ S.at+=2000;keep();$('c1').textContent=c[0];$('c2').textContent=c[1];$('cheer').hidden=false;clearTimeout(hush);hush=setTimeout(function(){$('cheer').hidden=true},2000)}
+function step(){if(S.end)finish();else{save(false).catch(function(){});cheer();draw()}}
 function tick(){var ms=S.sec*1000,m=false;while(!S.end&&Date.now()-S.at>=ms){leave(S.at+ms);m=true}
- if(m)step();if(S.end)return;var l=Math.min(ms,ms-(Date.now()-S.at));$('clock').textContent=Math.ceil(l/1000);$('bar').style.width=l/ms*100+'%';$('quiz').className=l<=5000?'low':''}
+ if(m)step();if(S.end)return;var l=Math.min(ms,ms-(Date.now()-S.at));$('clock').textContent=Math.ceil(l/1000);$('ring').style.strokeDashoffset=283*(1-l/ms);$('quiz').className=l<=5000?'low':''}
 $('next').onclick=function(){if(S.end||!S.pick)return;leave(Date.now());step();if(!S.end)tick()};
-async function finish(){clearInterval(timer);show('saving');
- for(var n=1;;n++){try{await save(true);break}catch(e){if(n>1)$('serr').textContent='ইন্টারনেট পাওয়া যাচ্ছে না। পেজটা বন্ধ করবেন না, আবার চেষ্টা চলছে।';await wait(3000)}}
+async function finish(){clearTimeout(hush);$('cheer').hidden=true;clearInterval(timer);show('saving');
+ for(var n=1;;n++){try{await save(true);break}catch(e){if(n>1)$('serr').textContent=L('ইন্টারনেট পাওয়া যাচ্ছে না। পেজটা বন্ধ করবেন না, আবার চেষ্টা চলছে।','No internet. Keep this page open, still trying.');await wait(3000)}}
  $('serr').textContent='';S.sent=true;delete S.qs;keep();showBoard()}
 async function showBoard(){clearTimeout(poll);
  try{var d=await rpc('quiz_board',code?{p_code:code}:{p_token:S.token});
-  if(d.error){if(code){code='';$('herr').textContent='Host code ঠিক নেই।';show('hostlogin')}else{S=null;try{localStorage.removeItem(KEY)}catch(e){}show('home')}return}
+  if(d.error){if(code){code='';$('herr').textContent=L('Host code ঠিক নেই।','That host code is not right.');show('hostlogin')}else{S=null;try{localStorage.removeItem(KEY)}catch(e){}show('home')}return}
   if($('board').hidden)show('board');$('back').hidden=true;paint(d)}
  catch(e){if(!code&&e.status===400){relogin();return}
-  if($('board').hidden){show('board');$('mine').hidden=true;$('live').textContent='ডেটাবেসে সংযোগ হচ্ছে না, আবার চেষ্টা চলছে… চ্যাটের প্রিভিউতে খুললে এটা চলবে না। ফাইলটা ডাউনলোড করে Chrome-এ খুলুন।';$('back').hidden=false}}
+  if($('board').hidden){show('board');$('mine').hidden=true;$('live').textContent=L('ডেটাবেসে সংযোগ হচ্ছে না, আবার চেষ্টা চলছে… চ্যাটের প্রিভিউতে খুললে এটা চলবে না। ফাইলটা ডাউনলোড করে Chrome-এ খুলুন।','Cannot reach the database, still trying…');$('back').hidden=false}}
  poll=setTimeout(showBoard,10000)}
 function cell(t,x){var e=document.createElement(t);e.textContent=x;return e}
-function person(r){var b=cell('b',r.n);if(r.a)b.append(cell('small',r.a));if(r.x){b.append(' ');b.append(cell('i','লিস্টের বাইরে'))}return b}
-var SEG=[['AM','এরিয়া ম্যানেজার (AM)'],['SM','সেলস ম্যানেজার (SM)'],['TO','টেরিটরি অফিসার (TO)'],['X','লিস্টের বাইরে']];
+var PIC={};
+function person(r){var b=cell('b',r.n);if(r.a)b.append(cell('small',r.a));if(r.x){b.append(' ');b.append(cell('i',L('লিস্টের বাইরে','Not on list')))}
+ if(r.f===undefined)return b;if(!r.f)b.append(' ',cell('i',L('সেলফি নেই','No selfie')));
+ var d=document.createElement('div');d.className='who';if(r.f){var p=document.createElement('button');p.type='button';p.className='pic';p.dataset.m=r.m;p.setAttribute('aria-label',L(r.n+' এর সেলফি বড় করুন','Enlarge selfie of '+r.n));if(PIC[r.m])p.style.backgroundImage='url('+PIC[r.m]+')';
+  p.onclick=function(){if(PIC[r.m]){$('big').src=PIC[r.m];$('bigname').textContent=r.n+' ('+r.m+')';$('dlg').showModal()}};d.append(p)}d.append(b);return d}
+async function pics(rows){var need=rows.filter(function(r){return r.f&&!PIC[r.m]}).map(function(r){return r.m});
+ while(need.length){var part=need.splice(0,20),g;try{g=await rpc('quiz_selfies',{p_code:code,p_mobiles:part})}catch(e){return}
+  Object.keys(g).forEach(function(m){if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(g[m]))PIC[m]=g[m]});
+  document.querySelectorAll('.pic').forEach(function(p){if(PIC[p.dataset.m])p.style.backgroundImage='url('+PIC[p.dataset.m]+')'})}}
+var SEG=['AM','SM','TO','X'];
+function title(g){return{AM:L('এরিয়া ম্যানেজার (AM)','Area Manager (AM)'),SM:L('সেলস ম্যানেজার (SM)','Sales Manager (SM)'),TO:L('টেরিটরি অফিসার (TO)','Territory Officer (TO)'),X:L('লিস্টের বাইরে','Not on list')}[g]}
 function seg(r){return r.r==='AM'||r.r==='SM'||r.r==='TO'?r.r:'X'}
-function groups(box,rows,row){box.textContent='';SEG.forEach(function(g){var m=rows.filter(function(r){return seg(r)===g[0]});if(!m.length&&g[0]==='X')return;
- var h=cell('h3',g[1]);h.append(cell('span',m.length+' জন'));box.append(h);if(!m.length){box.append(cell('p','কেউ নেই'));return}
+function groups(box,rows,row){box.textContent='';SEG.forEach(function(g){var m=rows.filter(function(r){return seg(r)===g});if(!m.length&&g==='X')return;
+ var h=cell('h3',title(g));h.append(cell('span',m.length+L(' জন','')));box.append(h);if(!m.length){box.append(cell('p',L('কেউ নেই','Nobody')));return}
  var ol=document.createElement('ol');m.forEach(function(r,i){ol.append(row(r,i+1))});box.append(ol)})}
 function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('tab1').setAttribute('aria-pressed',n===1);$('tab2').setAttribute('aria-pressed',n===2)}
 $('tab1').onclick=function(){tab(1)};$('tab2').onclick=function(){tab(2)};
@@ -105,16 +187,17 @@ function relogin(){clearTimeout(poll);code='';S=null;try{localStorage.removeItem
 $('back').onclick=relogin;
 function paint(d){$('host').hidden=!d.host;$('mine').hidden=!!d.host;
  var me=d.rows.find(function(r){return r.me});
- if(me&&!d.host){$('hello').textContent=me.n+', আপনার স্কোর';$('score').textContent=me.s+' / '+d.of;var mates=d.rows.filter(function(r){return seg(r)===seg(me)});$('place').textContent=SEG.find(function(g){return g[0]===seg(me)})[1]+': '+mates.length+' জনের মধ্যে আপনার অবস্থান '+(mates.indexOf(me)+1)+'।'}
- if(d.host){$('stats').textContent='';[['জমা দিয়েছে',d.done],['এখন দিচ্ছে',d.playing],['বাকি',d.none],['গড় স্কোর',d.avg==null?'-':d.avg]].forEach(function(x){var e=document.createElement('div'),b=document.createElement('b');b.textContent=x[1];e.append(b,x[0]);$('stats').append(e)});
-  $('tabs').hidden=false;$('tab2').textContent='অংশ নেয়নি ('+d.none+')';
-  $('mtitle').textContent=d.none?'লিস্টের '+d.none+' জন এখনো অংশ নেয়নি':'লিস্টের সবাই অংশ নিয়েছে';
+ if(me&&!d.host){$('hello').textContent=me.n+L(', আপনার স্কোর',', your score');$('score').textContent=me.s+' / '+d.of;var mates=d.rows.filter(function(r){return seg(r)===seg(me)});$('place').textContent=title(seg(me))+': '+L(mates.length+' জনের মধ্যে আপনার অবস্থান '+(mates.indexOf(me)+1)+'।','you are number '+(mates.indexOf(me)+1)+' of '+mates.length+'.')}
+ if(d.host){$('stats').textContent='';[[L('জমা দিয়েছে','Submitted'),d.done],[L('এখন দিচ্ছে','Playing now'),d.playing],[L('বাকি','Not started'),d.none],[L('গড় স্কোর','Average score'),d.avg==null?'-':d.avg]].forEach(function(x){var e=document.createElement('div'),b=document.createElement('b');b.textContent=x[1];e.append(b,x[0]);$('stats').append(e)});
+  $('tabs').hidden=false;$('tab2').textContent=L('অংশ নেয়নি (','Not attended (')+d.none+')';
+  $('mtitle').textContent=d.none?L('লিস্টের '+d.none+' জন এখনো অংশ নেয়নি',d.none+' people on the list have not attended yet'):L('লিস্টের সবাই অংশ নিয়েছে','Everyone on the list has attended');
   groups($('missing'),d.missing,function(r,i){var li=document.createElement('li');li.append(cell('span',i),person(r),cell('span',r.m));return li})}
- $('live').textContent='সমান স্কোর হলে যে কম সময় নিয়েছে সে উপরে। '+(d.playing?'এখনো '+d.playing+' জন কুইজ দিচ্ছে। ':'')+'নিজে থেকেই আপডেট হয়।';
+ $('live').textContent=L('সমান স্কোর হলে যে কম সময় নিয়েছে সে উপরে। ','On equal scores, the faster player is higher. ')+(d.playing?L('এখনো '+d.playing+' জন কুইজ দিচ্ছে। ',d.playing+' still playing. '):'')+L('নিজে থেকেই আপডেট হয়।','Updates by itself.');
  groups($('list'),d.rows,function(r,i){var li=document.createElement('li');if(r.me&&!d.host)li.className='me';
-  li.append(cell('span',i),person(r),cell('span',r.s+' / '+d.of),cell('span',Number(r.t).toFixed(1)+' s'));return li})}
+  li.append(cell('span',i),person(r),cell('span',r.s+' / '+d.of),cell('span',Number(r.t).toFixed(1)+' s'));if(i<4)li.classList.add('t'+i);return li});if(d.host)pics(d.rows)}
 $('hform').onsubmit=function(e){e.preventDefault();$('herr').textContent='';code=$('code').value.trim();showBoard()};
 addEventListener('hashchange',function(){location.reload()});
+setLang(lang);
 if(location.hash==='#dashboard')show('hostlogin');else{S=kept();if(S&&S.sent)showBoard();else if(S&&S.token)run();else show('home')}
 })();
 </script></body></html>
